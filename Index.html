@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangla Text to Speech - @prantovau9</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=SolaimanLipi&display=swap');
+
+        body {
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            border-top: 5px solid #007bff; /* Top colored border for style */
+        }
+        
+        /* Logo Styles */
+        .logo-container {
+            margin-bottom: 15px;
+        }
+        .logo-text {
+            font-family: 'Poppins', sans-serif; /* Different font for logo */
+            font-size: 24px;
+            font-weight: 600;
+            color: #007bff;
+            background: #eef5ff;
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 10px;
+            font-size: 22px;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: none;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            transition: border-color 0.3s;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,123,255,0.2);
+        }
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,123,255,0.3);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        audio {
+            margin-top: 25px;
+            width: 100%;
+            display: none; 
+            border-radius: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo-container">
+        <span class="logo-text">@prantovau9</span>
+    </div>
+
+    <h2>বাংলা টেক্সট কনভার্টার</h2>
+    
+    <textarea id="textInput" placeholder="এখানে বাংলায় কিছু লিখুন...">আসসালামু আলাইকুম</textarea>
+    <br>
+    <button onclick="playVoice()">🔊 ভয়েস শুনুন</button>
+    
+    <audio id="audioPlayer" controls></audio>
+</div>
+
+<script>
+    function playVoice() {
+        var text = document.getElementById("textInput").value;
+        var audioPlayer = document.getElementById("audioPlayer");
+
+        if (text.trim() === "") {
+            alert("দয়া করে কিছু লিখুন!");
+            return;
+        }
+
+        // Using encodeURIComponent to handle spaces and Bangla characters correctly
+        var apiUrl = "https://texttospeech.apinepdev.workers.dev/?lang=bn&text=" + encodeURIComponent(text);
+
+        audioPlayer.src = apiUrl;
+        audioPlayer.style.display = "block";
+        audioPlayer.play();
+    }
+</script>
+
+</body>
+</html>
